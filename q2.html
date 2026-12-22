@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,7 +11,7 @@
     <style>
         #answer {
             color: red;
-            line-height: 2;
+            font-size: 2em;
             font-family: 'Caveat', cursive;
         }
     </style>
@@ -22,37 +21,34 @@
 
     <h1>The magic 8 ball</h1>
 
-    <input placeholder="ask me anything" />
-    <br />
+    <input id="questionInput" placeholder="ask me anything">
+    <br>
 
-    <x-magic></x-magic>
+    <button id="askButton">Ask</button>
+
+    <p id="answer"></p>
 
     <script>
-        class Magic8Ball extends HTMLElement {
+        const answers = [
+            "yes",
+            "definitely",
+            "no"
+        ];
 
-            connectedCallback() {
-                this.innerHTML = `
-                    <button id="question">Ask</button>
-                    <p id="answer"></p>
-                `;
+        document.getElementById("askButton").addEventListener("click", function() {
 
-                this.button = this.querySelector("#question");
+            const question = document.getElementById("questionInput").value;
 
-                this.button.addEventListener("click", () => {
-
-                    const answer = this.querySelector("#answer");
-
-                    const aAnswers = ["yes", "definitely", "no"];
-
-                    const nAnswer = Math.floor(Math.random() * aAnswers.length);
-
-                    answer.innerHTML = aAnswers[nAnswer];
-
-                });
+            if (question.trim() === "") {
+                return;
             }
-        }
 
-        customElements.define("x-magic", Magic8Ball);
+            const randomAnswer = Math.floor(Math.random() * answers.length);
+
+            document.getElementById("answer").textContent =
+                answers[randomAnswer];
+
+        });
     </script>
 
 </body>
